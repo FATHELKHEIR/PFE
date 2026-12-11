@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { produits } from "../data";
-import { lire, usersDeBase } from "../database";
+import { lire, usersDeBase, produitsDeBase } from "../database";
 
 export default function Reservations({ reservations, proprietaire, changerStatut }) {
   const { t } = useTranslation();
   const users = lire("users", usersDeBase);
+  const produits = lire("produits", produitsDeBase);
 
   return (
     <section className="box">
@@ -15,6 +15,10 @@ export default function Reservations({ reservations, proprietaire, changerStatut
       {reservations.map((r) => {
         const produit = produits.find((p) => p.id === r.produitId);
         const locataire = users.find((u) => u.email === r.locataire);
+
+        if (!produit) {
+          return null;
+        }
 
         return (
           <div key={r.id} className="booking">

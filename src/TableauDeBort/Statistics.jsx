@@ -1,10 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { produits } from "../data";
+import { lire, produitsDeBase } from "../database";
 
 export default function Statistics({ reservations, proprietaire, user }) {
   const { t } = useTranslation();
 
   const enAttente = reservations.filter((r) => r.statut === "en_attente").length;
+  const produits = lire("produits", produitsDeBase);
   const mesProduits = produits.filter((p) => p.proprietaire === user.email).length;
 
   let total = 0;

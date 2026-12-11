@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-export default function Stats({ users, reservations, signalements }) {
+export default function Stats({ users, produits, reservations, signalements }) {
   const { t } = useTranslation();
 
   const proprietaires = users.filter((u) => u.role === "proprietaire").length;
@@ -22,6 +22,11 @@ export default function Stats({ users, reservations, signalements }) {
       <div className="stat-card">
         <span>{t("statOwnerRequests")}</span>
         <strong>{demandes}</strong>
+      </div>
+
+      <div className="stat-card">
+        <span>{t("tabProducts")}</span>
+        <strong>{produits.length}</strong>
       </div>
 
       <div className="stat-card">

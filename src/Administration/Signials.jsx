@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { produits } from "../data";
 
-export default function Signials({ signalements, traiterSignalement }) {
+export default function Signials({ signalements, produits, traiterSignalement, bloquerProduit }) {
   const { t } = useTranslation();
 
   return (
@@ -12,6 +11,10 @@ export default function Signials({ signalements, traiterSignalement }) {
 
       {signalements.map((s) => {
         const produit = produits.find((p) => p.id === s.produitId);
+
+        if (!produit) {
+          return null;
+        }
 
         return (
           <div key={s.id} className="booking">
@@ -24,6 +27,11 @@ export default function Signials({ signalements, traiterSignalement }) {
             </div>
 
             <div className="booking-actions">
+              {!produit.bloque && (
+                <button className="refuse" onClick={() => bloquerProduit(produit.id)}>
+                  {t("block")}
+                </button>
+              )}
               <button className="accept" onClick={() => traiterSignalement(s.id)}>
                 {t("markDone")}
               </button>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { produits } from "../data";
+import { lire, produitsDeBase } from "../database";
 import Recherche from "./Recherche";
 import Filtre from "./Filtre";
 import ProductFiltered from "./ProductFiltered";
@@ -9,6 +9,8 @@ export default function Explorer() {
   const [categorie, setCategorie] = useState("Toutes");
   const [prixMax, setPrixMax] = useState(350);
   const [tri, setTri] = useState("note");
+
+  const produits = lire("produits", produitsDeBase).filter((p) => !p.bloque);
 
   let resultats = produits.filter((produit) =>
     produit.titre.toLowerCase().includes(recherche.toLowerCase())

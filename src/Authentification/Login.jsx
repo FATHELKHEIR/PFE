@@ -34,6 +34,10 @@ export default function Login({ setUser }) {
         setErreur("wrongLogin");
         return;
       }
+      if (trouve.bloque) {
+        setErreur("accountBlocked");
+        return;
+      }
       localStorage.setItem("connecte", trouve.email);
       setUser(trouve);
       return;
@@ -50,7 +54,7 @@ export default function Login({ setUser }) {
     }
 
     const nouveau = {
-      id: users.length + 1,
+      id: Date.now(),
       prenom: prenom,
       nom: nom,
       dateNaissance: dateNaissance,

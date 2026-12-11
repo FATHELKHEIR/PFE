@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { lire, sauvegarder, usersDeBase, reservationsDeBase } from "../database";
-import { produits } from "../data";
+import { lire, sauvegarder, usersDeBase, reservationsDeBase, produitsDeBase } from "../database";
 import Statistics from "./Statistics";
 import Reservations from "./Reservations";
 
@@ -19,12 +18,13 @@ export default function TableauDeBort({ user, setUser }) {
   }
 
   const proprietaire = user.role === "proprietaire";
+  const produits = lire("produits", produitsDeBase);
 
   let mesReservations = [];
   if (proprietaire) {
     mesReservations = reservations.filter((r) => {
       const produit = produits.find((p) => p.id === r.produitId);
-      return produit.proprietaire === user.email;
+      return produit && produit.proprietaire === user.email;
     });
   } else {
     mesReservations = reservations.filter((r) => r.locataire === user.email);

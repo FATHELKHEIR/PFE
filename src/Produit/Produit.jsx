@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { produits } from "../data";
-import { lire, sauvegarder, usersDeBase, reservationsDeBase } from "../database";
+import { lire, sauvegarder, usersDeBase, reservationsDeBase, produitsDeBase } from "../database";
 import Icon from "../components/Icon/Icon";
 
 const aujourdhui = new Date().toISOString().slice(0, 10);
@@ -15,9 +14,10 @@ export default function Produit({ user }) {
   const [erreur, setErreur] = useState("");
   const [envoye, setEnvoye] = useState(false);
 
+  const produits = lire("produits", produitsDeBase);
   const produit = produits.find((p) => p.id === Number(id));
 
-  if (!produit) {
+  if (!produit || produit.bloque) {
     return (
       <main className="dashboard">
         <p className="empty">{t("productNotFound")}</p>
@@ -49,7 +49,7 @@ export default function Produit({ user }) {
 
     const reservations = lire("reservations", reservationsDeBase);
     const nouvelle = {
-      id: reservations.length + 1,
+      id: Date.now(),
       produitId: produit.id,
       locataire: user.email,
       dateDebut: dateDebut,

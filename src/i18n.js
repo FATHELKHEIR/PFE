@@ -159,7 +159,28 @@ i18n.use(initReactI18next).init({
         bookSuccess: "Votre demande a été envoyée au propriétaire.",
         seeBookings: "Voir mes réservations",
         pastDate: "La date de début ne peut pas être dans le passé.",
-        wrongDates: "La date de fin doit être après la date de début."
+        wrongDates: "La date de fin doit être après la date de début.",
+
+        tabOverview: "Vue d’ensemble",
+        tabUsers: "Utilisateurs",
+        tabProducts: "Annonces",
+        tabBookings: "Locations",
+        allUsers: "Tous les utilisateurs",
+        allRoles: "Tous les types",
+        allProducts: "Toutes les annonces",
+        allBookings: "Toutes les locations",
+        noUsers: "Aucun utilisateur.",
+        noProducts: "Aucune annonce.",
+        active: "Actif",
+        blocked: "Bloqué",
+        published: "Publiée",
+        productBlocked: "Bloquée",
+        block: "Bloquer",
+        unblock: "Débloquer",
+        delete: "Supprimer",
+        confirmDeleteUser: "Supprimer cet utilisateur, ses annonces et ses réservations ?",
+        confirmDeleteProduct: "Supprimer cette annonce et ses réservations ?",
+        accountBlocked: "Votre compte a été bloqué par l’administrateur."
       }
     },
 
@@ -315,7 +336,28 @@ i18n.use(initReactI18next).init({
         bookSuccess: "تم إرسال طلبك إلى المالك.",
         seeBookings: "عرض حجوزاتي",
         pastDate: "لا يمكن أن يكون تاريخ البداية في الماضي.",
-        wrongDates: "يجب أن يكون تاريخ النهاية بعد تاريخ البداية."
+        wrongDates: "يجب أن يكون تاريخ النهاية بعد تاريخ البداية.",
+
+        tabOverview: "نظرة عامة",
+        tabUsers: "المستخدمون",
+        tabProducts: "الإعلانات",
+        tabBookings: "الكراءات",
+        allUsers: "جميع المستخدمين",
+        allRoles: "جميع الأنواع",
+        allProducts: "جميع الإعلانات",
+        allBookings: "جميع الكراءات",
+        noUsers: "لا يوجد مستخدمون.",
+        noProducts: "لا توجد إعلانات.",
+        active: "نشط",
+        blocked: "محظور",
+        published: "منشور",
+        productBlocked: "محظور",
+        block: "حظر",
+        unblock: "إلغاء الحظر",
+        delete: "حذف",
+        confirmDeleteUser: "حذف هذا المستخدم وإعلاناته وحجوزاته؟",
+        confirmDeleteProduct: "حذف هذا الإعلان وحجوزاته؟",
+        accountBlocked: "تم حظر حسابك من طرف الإدارة."
       }
     }
   },

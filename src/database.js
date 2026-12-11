@@ -1,3 +1,7 @@
+import { produits } from "./data";
+
+export const produitsDeBase = produits;
+
 export const usersDeBase = [
   { id: 1, prenom: "Admin", nom: "Lendo", email: "admin@lendo.ma", motDePasse: "admin123", telephone: "0600000001", ville: "Casablanca", role: "admin", demandeProprietaire: false },
   { id: 2, prenom: "Yassine", nom: "Bennani", email: "yassine@lendo.ma", motDePasse: "yassine123", telephone: "0600000002", ville: "Casablanca", role: "proprietaire", demandeProprietaire: false },
@@ -35,7 +39,7 @@ export function utilisateurConnecte() {
   const email = localStorage.getItem("connecte");
   const users = lire("users", usersDeBase);
   const user = users.find((u) => u.email === email);
-  if (user) {
+  if (user && !user.bloque) {
     return user;
   }
   return null;
