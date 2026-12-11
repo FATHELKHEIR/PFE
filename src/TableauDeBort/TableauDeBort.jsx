@@ -4,10 +4,20 @@ import { useTranslation } from "react-i18next";
 import { lire, sauvegarder, usersDeBase, reservationsDeBase, produitsDeBase } from "../database";
 import Statistics from "./Statistics";
 import Reservations from "./Reservations";
+import MesProduits from "./MesProduits";
+import AjouterProduit from "./AjouterProduit";
+
+const onglets = [
+  { id: "demandes", texte: "statRequests" },
+  { id: "annonces", texte: "statProducts" },
+  { id: "ajouter", texte: "tabAddProduct" },
+];
 
 export default function TableauDeBort({ user, setUser }) {
   const { t } = useTranslation();
   const [reservations, setReservations] = useState(lire("reservations", reservationsDeBase));
+  const [onglet, setOnglet] = useState("demandes");
+  const [message, setMessage] = useState("");
 
   if (!user) {
     return <Navigate to="/login" />;
@@ -43,6 +53,16 @@ export default function TableauDeBort({ user, setUser }) {
     setUser({ ...user, demandeProprietaire: true });
   }
 
+  function changerOnglet(id) {
+    setOnglet(id);
+    setMessage("");
+  }
+
+  function apresAjout() {
+    setOnglet("annonces");
+    setMessage("productAdded");
+  }
+
   return (
     <main className="dashboard">
 
@@ -70,11 +90,33 @@ export default function TableauDeBort({ user, setUser }) {
 
       <Statistics reservations={mesReservations} proprietaire={proprietaire} user={user} />
 
-      <Reservations
-        reservations={mesReservations}
-        proprietaire={proprietaire}
-        changerStatut={changerStatut}
-      />
+      {proprietaire && (
+        <div className="admin-tabs">
+          {onglets.map((o) => (
+            <button
+              key={o.id}
+              className={onglet === o.id ? "active" : ""}
+              onClick={() => changerOnglet(o.id)}
+            >
+              {t(o.texte)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {message && <p className="success">{t(message)}</p>}
+
+      {(!proprietaire || onglet === "demandes") && (
+        <Reservations
+          reservations={mesReservations}
+          proprietaire={proprietaire}
+          changerStatut={changerStatut}
+        />
+      )}
+
+      {proprietaire && onglet === "annonces" && <MesProduits user={user} />}
+
+      {proprietaire && onglet === "ajouter" && <AjouterProduit user={user} apresAjout={apresAjout} />}
 
     </main>
   );

@@ -180,7 +180,22 @@ i18n.use(initReactI18next).init({
         delete: "Supprimer",
         confirmDeleteUser: "Supprimer cet utilisateur, ses annonces et ses réservations ?",
         confirmDeleteProduct: "Supprimer cette annonce et ses réservations ?",
-        accountBlocked: "Votre compte a été bloqué par l’administrateur."
+        accountBlocked: "Votre compte a été bloqué par l’administrateur.",
+
+        tabAddProduct: "Ajouter un produit",
+        noMyProducts: "Vous n’avez pas encore d’annonce.",
+        blockedByAdmin: "Bloquée par l’admin",
+        see: "Voir",
+        new: "Nouveau",
+        productName: "Nom de l’objet",
+        productNamePlaceholder: "Ex : Perceuse Bosch",
+        chooseCategory: "Choisissez une catégorie",
+        pricePerDay: "Prix par jour (MAD)",
+        district: "Quartier",
+        districtPlaceholder: "Ex : Maarif",
+        imageUrl: "Lien de la photo",
+        publish: "Publier l’annonce",
+        productAdded: "Votre annonce a été publiée."
       }
     },
 
@@ -357,7 +372,22 @@ i18n.use(initReactI18next).init({
         delete: "حذف",
         confirmDeleteUser: "حذف هذا المستخدم وإعلاناته وحجوزاته؟",
         confirmDeleteProduct: "حذف هذا الإعلان وحجوزاته؟",
-        accountBlocked: "تم حظر حسابك من طرف الإدارة."
+        accountBlocked: "تم حظر حسابك من طرف الإدارة.",
+
+        tabAddProduct: "إضافة منتج",
+        noMyProducts: "ليس لديك أي إعلان بعد.",
+        blockedByAdmin: "محظور من طرف الإدارة",
+        see: "عرض",
+        new: "جديد",
+        productName: "اسم الغرض",
+        productNamePlaceholder: "مثال: مثقاب بوش",
+        chooseCategory: "اختر فئة",
+        pricePerDay: "السعر لليوم (درهم)",
+        district: "الحي",
+        districtPlaceholder: "مثال: المعاريف",
+        imageUrl: "رابط الصورة",
+        publish: "نشر الإعلان",
+        productAdded: "تم نشر إعلانك."
       }
     }
   },

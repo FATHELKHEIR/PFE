@@ -78,7 +78,7 @@ export default function Produit({ user }) {
 
           <div className="product-details">
             <span><Icon name="pin" size={16} /> {produit.ville}</span>
-            <span className="rating"><Icon name="star" size={16} /> {produit.note}</span>
+            <span className="rating"><Icon name="star" size={16} /> {produit.note > 0 ? produit.note : t("new")}</span>
           </div>
 
           {proprietaire && (

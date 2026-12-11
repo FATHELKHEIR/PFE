@@ -13,7 +13,7 @@ export default function ProductCard({ produit }) {
         <div className="product-top">
           <h3>{produit.titre}</h3>
           <span className="rating">
-            <Icon name="star" size={14} /> {produit.note}
+            <Icon name="star" size={14} /> {produit.note > 0 ? produit.note : t("new")}
           </span>
         </div>
 
