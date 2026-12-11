@@ -1,0 +1,30 @@
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import Icon from "../Icon/Icon";
+
+export default function ProductCard({ produit }) {
+  const { t } = useTranslation();
+
+  return (
+    <Link to={"/produit/" + produit.id} className="product-card">
+      <img src={produit.image} alt={produit.titre} />
+
+      <div className="product-info">
+        <div className="product-top">
+          <h3>{produit.titre}</h3>
+          <span className="rating">
+            <Icon name="star" size={14} /> {produit.note}
+          </span>
+        </div>
+
+        <p className="product-city">
+          <Icon name="pin" size={14} /> {produit.ville}
+        </p>
+
+        <p className="product-price">
+          <strong>{produit.prix} MAD</strong> {t("perDay")}
+        </p>
+      </div>
+    </Link>
+  );
+}
