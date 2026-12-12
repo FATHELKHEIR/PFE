@@ -1,12 +1,39 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { lire, produitsDeBase } from "../database";
+import { lire, sauvegarder, produitsDeBase, reservationsDeBase } from "../database";
 
-export default function MesProduits({ user }) {
+export default function MesProduits({ user, modifier }) {
   const { t } = useTranslation();
+  const [produits, setProduits] = useState(lire("produits", produitsDeBase));
 
-  const produits = lire("produits", produitsDeBase);
   const mesProduits = produits.filter((p) => p.proprietaire === user.email);
+
+  function supprimer(id) {
+    if (!window.confirm(t("confirmDeleteProduct"))) {
+      return;
+    }
+
+    const restants = produits.filter((p) => p.id !== id);
+    setProduits(restants);
+    sauvegarder("produits", restants);
+
+    const reservations = lire("reservations", reservationsDeBase);
+    sauvegarder("reservations", reservations.filter((r) => r.produitId !== id));
+  }
+
+  function statut(p) {
+    if (p.bloque) {
+      return { classe: "refusee", texte: "blockedByAdmin" };
+    }
+    if (p.statut === "en_attente") {
+      return { classe: "en_attente", texte: "waitingApproval" };
+    }
+    if (p.statut === "refuse") {
+      return { classe: "refusee", texte: "productRefused" };
+    }
+    return { classe: "acceptee", texte: "published" };
+  }
 
   return (
     <section className="box">
@@ -24,13 +51,13 @@ export default function MesProduits({ user }) {
           </div>
 
           <strong className="booking-price">{p.prix} MAD</strong>
-          <span className={p.bloque ? "status refusee" : "status acceptee"}>
-            {p.bloque ? t("blockedByAdmin") : t("published")}
-          </span>
+          <span className={"status " + statut(p).classe}>{t(statut(p).texte)}</span>
 
-          {!p.bloque && (
+          <div className="booking-actions">
             <Link to={"/produit/" + p.id} className="see-link">{t("see")}</Link>
-          )}
+            <button className="light" onClick={() => modifier(p)}>{t("edit")}</button>
+            <button className="delete" onClick={() => supprimer(p.id)}>{t("delete")}</button>
+          </div>
         </div>
       ))}
     </section>

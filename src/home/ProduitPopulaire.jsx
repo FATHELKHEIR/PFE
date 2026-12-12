@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { lire, produitsDeBase } from "../database";
+import { lire, produitsDeBase, produitVisible } from "../database";
 import ProductCard from "../components/ProductCard/ProductCard";
 
 export default function ProduitPopulaire() {
   const { t } = useTranslation();
-  const produits = lire("produits", produitsDeBase).filter((p) => !p.bloque);
+  const produits = lire("produits", produitsDeBase).filter(produitVisible);
 
   return (
     <section className="popular">

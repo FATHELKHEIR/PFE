@@ -3,9 +3,30 @@ import { Link } from "react-router-dom";
 import Icon from "../Icon/Icon";
 
 const colonnes = [
-  { titre: "footerDiscover", liens: ["footerExplore", "footerHow", "footerBecomeOwner"] },
-  { titre: "footerHelp", liens: ["footerHelpCenter", "footerSafety", "footerContact"] },
-  { titre: "footerAbout", liens: ["footerMission", "footerImpact", "footerTerms"] },
+  {
+    titre: "footerDiscover",
+    liens: [
+      { texte: "footerExplore", lien: "/explorer" },
+      { texte: "footerHow", lien: "/" },
+      { texte: "footerBecomeOwner", lien: "/dashboard" },
+    ],
+  },
+  {
+    titre: "footerHelp",
+    liens: [
+      { texte: "footerHelpCenter", lien: "/contact" },
+      { texte: "footerSafety", lien: "/contact" },
+      { texte: "footerContact", lien: "/contact" },
+    ],
+  },
+  {
+    titre: "footerAbout",
+    liens: [
+      { texte: "footerMission", lien: "/" },
+      { texte: "footerImpact", lien: "/" },
+      { texte: "footerTerms", lien: "/contact" },
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -30,8 +51,8 @@ export default function Footer() {
         {colonnes.map((colonne) => (
           <div key={colonne.titre} className="footer-column">
             <h3>{t(colonne.titre)}</h3>
-            {colonne.liens.map((lien) => (
-              <p key={lien}>{t(lien)}</p>
+            {colonne.liens.map((l) => (
+              <Link key={l.texte} to={l.lien} onClick={() => window.scrollTo(0, 0)}>{t(l.texte)}</Link>
             ))}
           </div>
         ))}

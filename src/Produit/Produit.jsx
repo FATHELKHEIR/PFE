@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { lire, sauvegarder, usersDeBase, reservationsDeBase, produitsDeBase } from "../database";
+import { lire, sauvegarder, usersDeBase, reservationsDeBase, produitsDeBase, signalementsDeBase, produitVisible, nouvelId } from "../database";
 import Icon from "../components/Icon/Icon";
 
 const aujourdhui = new Date().toISOString().slice(0, 10);
@@ -13,11 +13,17 @@ export default function Produit({ user }) {
   const [dateFin, setDateFin] = useState("");
   const [erreur, setErreur] = useState("");
   const [envoye, setEnvoye] = useState(false);
+  const [signaler, setSignaler] = useState(false);
+  const [raison, setRaison] = useState("");
+  const [signale, setSignale] = useState(false);
 
   const produits = lire("produits", produitsDeBase);
   const produit = produits.find((p) => p.id === Number(id));
 
-  if (!produit || produit.bloque) {
+  const monProduit = user && produit && user.email === produit.proprietaire;
+  const admin = user && user.role === "admin";
+
+  if (!produit || (!produitVisible(produit) && !monProduit && !admin)) {
     return (
       <main className="dashboard">
         <p className="empty">{t("productNotFound")}</p>
@@ -27,6 +33,7 @@ export default function Produit({ user }) {
 
   const users = lire("users", usersDeBase);
   const proprietaire = users.find((u) => u.email === produit.proprietaire);
+  const peutReserver = user && !monProduit && !admin;
 
   let jours = 0;
   if (dateDebut && dateFin && dateFin >= dateDebut) {
@@ -48,8 +55,21 @@ export default function Produit({ user }) {
     }
 
     const reservations = lire("reservations", reservationsDeBase);
+
+    const occupe = reservations.find((r) =>
+      r.produitId === produit.id &&
+      r.statut === "acceptee" &&
+      dateDebut <= r.dateFin &&
+      dateFin >= r.dateDebut
+    );
+
+    if (occupe) {
+      setErreur("datesTaken");
+      return;
+    }
+
     const nouvelle = {
-      id: Date.now(),
+      id: nouvelId(),
       produitId: produit.id,
       locataire: user.email,
       dateDebut: dateDebut,
@@ -63,10 +83,32 @@ export default function Produit({ user }) {
     setEnvoye(true);
   }
 
+  function envoyerSignalement(e) {
+    e.preventDefault();
+
+    const signalements = lire("signalements", signalementsDeBase);
+    const nouveau = {
+      id: nouvelId(),
+      produitId: produit.id,
+      raison: raison,
+      signalePar: user.email,
+    };
+
+    sauvegarder("signalements", [...signalements, nouveau]);
+    setSignaler(false);
+    setSignale(true);
+  }
+
   return (
     <main className="product-page">
 
       <Link to="/explorer" className="back">{t("back")}</Link>
+
+      {!produitVisible(produit) && (
+        <p className="owner-box waiting">
+          {produit.bloque ? t("blockedByAdmin") : produit.statut === "refuse" ? t("productRefused") : t("waitingApproval")}
+        </p>
+      )}
 
       <div className="product-layout">
 
@@ -81,6 +123,8 @@ export default function Produit({ user }) {
             <span className="rating"><Icon name="star" size={16} /> {produit.note > 0 ? produit.note : t("new")}</span>
           </div>
 
+          {produit.description && <p className="product-description">{produit.description}</p>}
+
           {proprietaire && (
             <div className="product-owner">
               <span className="avatar">{proprietaire.prenom[0]}{proprietaire.nom[0]}</span>
@@ -90,6 +134,30 @@ export default function Produit({ user }) {
               </div>
             </div>
           )}
+
+          {peutReserver && !signaler && !signale && (
+            <button className="report-link" onClick={() => setSignaler(true)}>
+              {t("reportProduct")}
+            </button>
+          )}
+
+          {signale && <p className="success">{t("reportSent")}</p>}
+
+          {signaler && (
+            <form className="report-form" onSubmit={envoyerSignalement}>
+              <label>{t("reportReason")}</label>
+              <textarea
+                rows="3"
+                value={raison}
+                onChange={(e) => setRaison(e.target.value)}
+                required
+              />
+              <div className="booking-actions">
+                <button className="refuse">{t("send")}</button>
+                <button type="button" className="light" onClick={() => setSignaler(false)}>{t("cancel")}</button>
+              </div>
+            </form>
+          )}
         </div>
 
         <aside className="booking-box">
@@ -97,22 +165,18 @@ export default function Produit({ user }) {
             <strong>{produit.prix} MAD</strong> {t("perDay")}
           </p>
 
-          {!user && (
-            <Link to="/login" className="submit book-link">{t("loginToBook")}</Link>
-          )}
+          {monProduit && <p className="empty">{t("yourProduct")}</p>}
 
-          {user && user.role !== "locataire" && (
-            <p className="empty">{t("rentersOnly")}</p>
-          )}
+          {admin && <p className="empty">{t("adminNoBook")}</p>}
 
-          {user && user.role === "locataire" && envoye && (
+          {envoye && (
             <div className="book-success">
               <p>{t("bookSuccess")}</p>
               <Link to="/dashboard">{t("seeBookings")}</Link>
             </div>
           )}
 
-          {user && user.role === "locataire" && !envoye && (
+          {!monProduit && !admin && !envoye && produitVisible(produit) && (
             <form onSubmit={reserver}>
               <label>{t("startDate")}</label>
               <input
@@ -141,7 +205,11 @@ export default function Produit({ user }) {
 
               {erreur && <p className="error">{t(erreur)}</p>}
 
-              <button className="submit">{t("bookButton")}</button>
+              {user ? (
+                <button className="submit">{t("bookButton")}</button>
+              ) : (
+                <Link to="/login" className="submit book-link">{t("loginToBook")}</Link>
+              )}
             </form>
           )}
         </aside>

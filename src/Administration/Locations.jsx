@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-export default function Locations({ reservations, produits, users }) {
+export default function Locations({ reservations, produits, users, annulerReservation }) {
   const { t } = useTranslation();
 
   return (
@@ -32,6 +32,12 @@ export default function Locations({ reservations, produits, users }) {
 
             <strong className="booking-price">{r.prixTotal} MAD</strong>
             <span className={"status " + r.statut}>{t(r.statut)}</span>
+
+            {(r.statut === "en_attente" || r.statut === "acceptee") && (
+              <div className="booking-actions">
+                <button className="refuse" onClick={() => annulerReservation(r.id)}>{t("cancel")}</button>
+              </div>
+            )}
           </div>
         );
       })}

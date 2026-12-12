@@ -3,12 +3,12 @@ import { Link } from "react-router-dom";
 import Icon from "../components/Icon/Icon";
 
 const categories = [
-  { texte: "catTools", icon: "tool", couleur: "#E6F6F2" },
-  { texte: "catElectronics", icon: "camera", couleur: "#EEF1FF" },
-  { texte: "catSport", icon: "bike", couleur: "#FFF3E1" },
-  { texte: "catHome", icon: "home", couleur: "#F3ECFF" },
-  { texte: "catTravel", icon: "case", couleur: "#E9F4FF" },
-  { texte: "catParty", icon: "sparkles", couleur: "#FFF0F0" },
+  { valeur: "Outils", texte: "catTools", icon: "tool", couleur: "#E6F6F2" },
+  { valeur: "Électronique", texte: "catElectronics", icon: "camera", couleur: "#EEF1FF" },
+  { valeur: "Sport", texte: "catSport", icon: "bike", couleur: "#FFF3E1" },
+  { valeur: "Maison", texte: "catHome", icon: "home", couleur: "#F3ECFF" },
+  { valeur: "Voyage", texte: "catTravel", icon: "case", couleur: "#E9F4FF" },
+  { valeur: "Fête", texte: "catParty", icon: "sparkles", couleur: "#FFF0F0" },
 ];
 
 export default function Categories() {
@@ -21,7 +21,7 @@ export default function Categories() {
 
       <div className="categories-list">
         {categories.map((categorie) => (
-          <Link to="/explorer" key={categorie.texte} className="category-card">
+          <Link to={"/explorer?categorie=" + categorie.valeur} key={categorie.texte} className="category-card">
             <span className="category-icon" style={{ background: categorie.couleur }}>
               <Icon name={categorie.icon} size={24} />
             </span>

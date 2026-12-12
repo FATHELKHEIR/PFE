@@ -13,37 +13,50 @@ const categories = [
 
 const villes = ["Casablanca", "Rabat", "Marrakech", "Fès", "Tanger", "Agadir", "Meknès", "Oujda", "Kénitra", "Tétouan"];
 
-export default function AjouterProduit({ user, apresAjout }) {
+export default function AjouterProduit({ user, produit, apresAjout }) {
   const { t } = useTranslation();
-  const [titre, setTitre] = useState("");
-  const [categorie, setCategorie] = useState("");
-  const [prix, setPrix] = useState("");
-  const [ville, setVille] = useState("");
-  const [quartier, setQuartier] = useState("");
-  const [image, setImage] = useState("");
+  const [titre, setTitre] = useState(produit ? produit.titre : "");
+  const [categorie, setCategorie] = useState(produit ? produit.categorie : "");
+  const [prix, setPrix] = useState(produit ? produit.prix : "");
+  const [ville, setVille] = useState(produit ? produit.ville.split(", ")[0] : "");
+  const [quartier, setQuartier] = useState(produit ? produit.ville.split(", ")[1] || "" : "");
+  const [description, setDescription] = useState(produit ? produit.description || "" : "");
+  const [image, setImage] = useState(produit ? produit.image : "");
 
   function ajouter(e) {
     e.preventDefault();
 
     const produits = lire("produits", produitsDeBase);
-    const nouveau = {
-      id: Date.now(),
+    const infos = {
       titre: titre,
       prix: Number(prix),
       ville: ville + ", " + quartier,
       categorie: categorie,
+      description: description,
+      image: image,
+      statut: "en_attente",
+    };
+
+    if (produit) {
+      sauvegarder("produits", produits.map((p) => (p.id === produit.id ? { ...p, ...infos } : p)));
+      apresAjout(true);
+      return;
+    }
+
+    const nouveau = {
+      ...infos,
+      id: Date.now(),
       note: 0,
       proprietaire: user.email,
-      image: image,
     };
 
     sauvegarder("produits", [...produits, nouveau]);
-    apresAjout();
+    apresAjout(false);
   }
 
   return (
     <section className="box">
-      <h2>{t("tabAddProduct")}</h2>
+      <h2>{produit ? t("editProduct") : t("tabAddProduct")}</h2>
 
       <form className="product-form" onSubmit={ajouter}>
 
@@ -102,6 +115,16 @@ export default function AjouterProduit({ user, apresAjout }) {
         </div>
 
         <div className="full">
+          <label>{t("productDescription")}</label>
+          <textarea
+            rows="3"
+            placeholder={t("descriptionPlaceholder")}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
+
+        <div className="full">
           <label>{t("imageUrl")}</label>
           <input
             type="url"
@@ -114,7 +137,7 @@ export default function AjouterProduit({ user, apresAjout }) {
           {image && <img className="image-preview" src={image} alt="" />}
         </div>
 
-        <button className="submit full">{t("publish")}</button>
+        <button className="submit full">{produit ? t("saveChanges") : t("publish")}</button>
 
       </form>
     </section>

@@ -11,4 +11,5 @@ export const produits = [
   { id: 10, titre: "Valise cabine Samsonite", prix: 60, ville: "Casablanca, Oasis", categorie: "Voyage", note: 4.7, proprietaire: "salma@lendo.ma", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" },
   { id: 11, titre: "Échelle télescopique 4 m", prix: 75, ville: "Kénitra, Maamora", categorie: "Outils", note: 4.6, proprietaire: "yassine@lendo.ma", image: "https://images.unsplash.com/photo-1591588582259-e675bd2e6088?auto=format&fit=crop&w=600&q=80" },
   { id: 12, titre: "Console PlayStation 5", prix: 180, ville: "Marrakech, Hivernage", categorie: "Fête", note: 4.9, proprietaire: "salma@lendo.ma", image: "https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=600&q=80" },
+  { id: 13, titre: "Drone DJI Mini 3", prix: 250, ville: "Agadir, Founty", categorie: "Électronique", note: 0, proprietaire: "salma@lendo.ma", statut: "en_attente", description: "Drone léger avec caméra 4K, 2 batteries incluses.", image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=600&q=80" },
 ];

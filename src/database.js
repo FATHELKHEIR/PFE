@@ -44,3 +44,11 @@ export function utilisateurConnecte() {
   }
   return null;
 }
+
+export function produitVisible(produit) {
+  return !produit.bloque && produit.statut !== "en_attente" && produit.statut !== "refuse";
+}
+
+export function nouvelId() {
+  return Date.now();
+}

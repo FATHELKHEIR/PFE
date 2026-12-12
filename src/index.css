@@ -568,8 +568,8 @@ body {
 .footer-logo-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #0F9D82; }
 .footer-brand p { color: #94a3a0; font-size: 14px; line-height: 1.7; max-width: 280px; }
 .footer-column h3 { font-size: 15px; font-weight: bold; margin: 0 0 15px; }
-.footer-column p { color: #94a3a0; font-size: 14px; margin: 0 0 12px; cursor: pointer; }
-.footer-column p:hover { color: white; }
+.footer-column a { display: block; color: #94a3a0; font-size: 14px; margin: 0 0 12px; text-decoration: none; }
+.footer-column a:hover { color: white; }
 .footer-bottom { max-width: 1200px; margin: 0 auto; padding: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; color: #94a3a0; font-size: 13px; }
 
 @media (max-width: 900px) {
@@ -678,7 +678,7 @@ body {
 .product-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 20px; }
 .product-form .full { grid-column: 1 / -1; }
 .product-form label { display: block; font-weight: bold; margin-bottom: 8px; }
-.product-form input, .product-form select { width: 100%; padding: 14px; border: 1px solid #dbe3ed; border-radius: 12px; font-size: 15px; background: white; }
+.product-form input, .product-form select, .product-form textarea { width: 100%; padding: 14px; border: 1px solid #dbe3ed; border-radius: 12px; font-size: 15px; background: white; }
 .image-preview { width: 160px; height: 120px; object-fit: cover; border-radius: 12px; margin-top: 12px; }
 .success { background: #e6f6f2; color: #0F9D82; font-weight: bold; padding: 14px 18px; border-radius: 12px; margin: 0 0 20px; }
 .see-link { color: #0F9D82; font-weight: bold; text-decoration: none; }
@@ -686,3 +686,29 @@ body {
 @media (max-width: 700px) {
   .product-form { grid-template-columns: 1fr; }
 }
+
+/* BUTTONS */
+.booking-actions { align-items: center; flex-wrap: wrap; }
+.light { border: 1px solid #dbe3ed; background: white; padding: 9px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+.light:hover { background: #f1f5f9; }
+.product-form textarea, .report-form textarea { font-family: inherit; resize: vertical; }
+.product-form input:disabled { background: #f1f5f9; color: #64748b; }
+
+/* CARD */
+.card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card-button { background: #0F9D82; color: white; font-size: 13px; font-weight: bold; padding: 8px 14px; border-radius: 10px; }
+.product-card:hover .card-button { background: #087C68; }
+
+/* PRODUCT EXTRA */
+.product-description { color: #475569; line-height: 1.6; margin: 15px 0; }
+.report-link { background: none; border: none; color: #dc2626; font-weight: bold; cursor: pointer; padding: 0; margin-top: 20px; }
+.report-form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.report-form label { font-weight: bold; }
+.report-form textarea { width: 100%; padding: 12px; border: 1px solid #dbe3ed; border-radius: 12px; font-size: 15px; }
+.product-page .owner-box { margin-bottom: 20px; }
+
+/* PAGES */
+.not-found { text-align: center; }
+.not-found h1 { font-size: 70px; color: #0F9D82; }
+.not-found .book-link { display: inline-block; padding: 14px 28px; }
+.contact-text { color: #64748b; margin: 0 0 25px; }

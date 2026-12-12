@@ -1,16 +1,18 @@
 import { useState } from "react";
-import { lire, produitsDeBase } from "../database";
+import { useSearchParams } from "react-router-dom";
+import { lire, produitsDeBase, produitVisible } from "../database";
 import Recherche from "./Recherche";
 import Filtre from "./Filtre";
 import ProductFiltered from "./ProductFiltered";
 
 export default function Explorer() {
   const [recherche, setRecherche] = useState("");
-  const [categorie, setCategorie] = useState("Toutes");
+  const [searchParams] = useSearchParams();
+  const [categorie, setCategorie] = useState(searchParams.get("categorie") || "Toutes");
   const [prixMax, setPrixMax] = useState(350);
   const [tri, setTri] = useState("note");
 
-  const produits = lire("produits", produitsDeBase).filter((p) => !p.bloque);
+  const produits = lire("produits", produitsDeBase).filter(produitVisible);
 
   let resultats = produits.filter((produit) =>
     produit.titre.toLowerCase().includes(recherche.toLowerCase())

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { lire, sauvegarder, usersDeBase, reservationsDeBase, signalementsDeBase, produitsDeBase } from "../database";
 import Stats from "./Stats";
 import Demandes from "./Demandes";
+import AnnoncesEnAttente from "./AnnoncesEnAttente";
 import Signials from "./Signials";
 import Utilisateurs from "./Utilisateurs";
 import Annonces from "./Annonces";
@@ -83,6 +84,14 @@ export default function Administration({ user }) {
     changerSignalements(signalements.filter((s) => idsRestants.includes(s.produitId)));
   }
 
+  function validerProduit(id, accepte) {
+    changerProduits(produits.map((p) => (p.id === id ? { ...p, statut: accepte ? "publie" : "refuse" } : p)));
+  }
+
+  function annulerReservation(id) {
+    changerReservations(reservations.map((r) => (r.id === id ? { ...r, statut: "annulee" } : r)));
+  }
+
   function bloquerProduit(id) {
     changerProduits(produits.map((p) => (p.id === id ? { ...p, bloque: !p.bloque } : p)));
   }
@@ -122,6 +131,7 @@ export default function Administration({ user }) {
       {onglet === "apercu" && (
         <>
           <Stats users={users} produits={produits} reservations={reservations} signalements={signalements} />
+          <AnnoncesEnAttente produits={produits} users={users} validerProduit={validerProduit} />
           <Demandes users={users} repondreDemande={repondreDemande} />
           <Signials
             signalements={signalements}
@@ -142,11 +152,17 @@ export default function Administration({ user }) {
           users={users}
           bloquerProduit={bloquerProduit}
           supprimerProduit={supprimerProduit}
+          validerProduit={validerProduit}
         />
       )}
 
       {onglet === "locations" && (
-        <Locations reservations={reservations} produits={produits} users={users} />
+        <Locations
+          reservations={reservations}
+          produits={produits}
+          users={users}
+          annulerReservation={annulerReservation}
+        />
       )}
 
     </main>

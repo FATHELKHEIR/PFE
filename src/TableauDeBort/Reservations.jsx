@@ -46,6 +46,14 @@ export default function Reservations({ reservations, proprietaire, changerStatut
               </div>
             )}
 
+            {proprietaire && r.statut === "acceptee" && (
+              <div className="booking-actions">
+                <button className="accept" onClick={() => changerStatut(r.id, "terminee")}>
+                  {t("markFinished")}
+                </button>
+              </div>
+            )}
+
             {!proprietaire && r.statut === "en_attente" && (
               <div className="booking-actions">
                 <button className="refuse" onClick={() => changerStatut(r.id, "annulee")}>

@@ -1,7 +1,21 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-export default function Annonces({ produits, users, bloquerProduit, supprimerProduit }) {
+export default function Annonces({ produits, users, bloquerProduit, supprimerProduit, validerProduit }) {
   const { t } = useTranslation();
+
+  function statut(p) {
+    if (p.bloque) {
+      return { classe: "refusee", texte: "productBlocked" };
+    }
+    if (p.statut === "en_attente") {
+      return { classe: "en_attente", texte: "waitingApproval" };
+    }
+    if (p.statut === "refuse") {
+      return { classe: "refusee", texte: "productRefused" };
+    }
+    return { classe: "acceptee", texte: "published" };
+  }
 
   return (
     <section className="box">
@@ -25,11 +39,13 @@ export default function Annonces({ produits, users, bloquerProduit, supprimerPro
             </div>
 
             <strong className="booking-price">{p.prix} MAD</strong>
-            <span className={p.bloque ? "status refusee" : "status acceptee"}>
-              {p.bloque ? t("productBlocked") : t("published")}
-            </span>
+            <span className={"status " + statut(p).classe}>{t(statut(p).texte)}</span>
 
             <div className="booking-actions">
+              <Link to={"/produit/" + p.id} className="see-link">{t("see")}</Link>
+              {p.statut === "en_attente" && (
+                <button className="accept" onClick={() => validerProduit(p.id, true)}>{t("approve")}</button>
+              )}
               <button className="refuse" onClick={() => bloquerProduit(p.id)}>
                 {p.bloque ? t("unblock") : t("block")}
               </button>

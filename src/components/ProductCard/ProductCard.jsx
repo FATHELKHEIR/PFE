@@ -21,9 +21,12 @@ export default function ProductCard({ produit }) {
           <Icon name="pin" size={14} /> {produit.ville}
         </p>
 
-        <p className="product-price">
-          <strong>{produit.prix} MAD</strong> {t("perDay")}
-        </p>
+        <div className="card-bottom">
+          <p className="product-price">
+            <strong>{produit.prix} MAD</strong> {t("perDay")}
+          </p>
+          <span className="card-button">{t("bookNow")}</span>
+        </div>
       </div>
     </Link>
   );
