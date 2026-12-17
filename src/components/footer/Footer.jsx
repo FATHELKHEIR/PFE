@@ -38,7 +38,7 @@ export default function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <Link to="/" className="logo">
-            <span className="footer-logo-icon">
+            <span className="logo-icon">
               <Icon name="leaf" />
             </span>
             <strong className="logo-name">
