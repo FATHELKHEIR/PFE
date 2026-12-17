@@ -25,7 +25,7 @@ export default function Locations({ reservations, produits, users, annulerReserv
 
             <div className="booking-info">
               <strong>{produit.titre}</strong>
-              <p dir="ltr">{r.dateDebut} — {r.dateFin}</p>
+              <p dir="ltr">{r.dateDebut} - {r.dateFin}</p>
               {locataire && <p>{t("rentedBy")} {locataire.prenom} {locataire.nom}</p>}
               {proprietaire && <p>{t("ownedBy")} {proprietaire.prenom} {proprietaire.nom}</p>}
             </div>

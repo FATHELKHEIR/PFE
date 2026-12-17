@@ -1,16 +1,34 @@
-# React + Vite
+# Lendo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Site de location d'objets entre particuliers au Maroc (projet de fin d'études).
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Accueil
+- Explorer (recherche et filtres)
+- Page produit (réservation et signalement)
+- Connexion / Inscription
+- Tableau de bord (locataire et propriétaire)
+- Administration
+- Contact
 
-## Expanding the Oxlint configuration
+## Comptes de test
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Admin | admin@lendo.ma | admin123 |
+| Propriétaire | yassine@lendo.ma | yassine123 |
+| Locataire | aya@lendo.ma | aya123 |
+
+Les données sont enregistrées dans le localStorage du navigateur.
+
+## Technologies
+
+React, React Router, i18next (français / arabe), Vite, Tailwind CSS.

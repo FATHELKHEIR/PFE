@@ -19,7 +19,7 @@ export const reservationsDeBase = [
 ];
 
 export const signalementsDeBase = [
-  { id: 1, produitId: 7, raison: "La photo ne correspond pas à l’objet.", signalePar: "aya@lendo.ma" },
+  { id: 1, produitId: 7, raison: "La photo ne correspond pas à l'objet.", signalePar: "aya@lendo.ma" },
   { id: 2, produitId: 12, raison: "Prix anormalement élevé.", signalePar: "karim@lendo.ma" },
 ];
 

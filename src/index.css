@@ -37,6 +37,16 @@ body {
   flex-shrink: 0;
 }
 
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #0F9D82;
+  color: white;
+}
+
 .logo-name {
   font-size: 22px;
   font-weight: 800;

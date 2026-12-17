@@ -26,7 +26,7 @@ export default function Reservations({ reservations, proprietaire, changerStatut
 
             <div className="booking-info">
               <strong>{produit.titre}</strong>
-              <p dir="ltr">{r.dateDebut} — {r.dateFin}</p>
+              <p dir="ltr">{r.dateDebut} - {r.dateFin}</p>
               {proprietaire && locataire && (
                 <p>{t("rentedBy")} {locataire.prenom} {locataire.nom}</p>
               )}

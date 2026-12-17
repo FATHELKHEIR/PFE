@@ -23,7 +23,7 @@ export default function Navbar({ user, setUser }) {
     <header className="navbar">
 
       <Link to="/" className="logo">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#0F9D82] text-white">
+        <span className="logo-icon">
           <Icon name="leaf" />
         </span>
 
